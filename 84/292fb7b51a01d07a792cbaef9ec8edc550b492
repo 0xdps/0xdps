@@ -1,0 +1,136 @@
+portfolio/src/scripts/workbench/markup.ts
+  s_431514f93dff7d::t_5816f1add5a073 19
+  s_431514f93dff7d::t_2168f2df814384 1-18,20-54
+portfolio/src/styles/workbench.css
+  s_431514f93dff7d::t_61f10a085348ff 274,546,620-621
+  s_431514f93dff7d::t_721d5f04b2d960 84-85
+  s_431514f93dff7d::t_1b7db9920723fc 315-318,341-342
+  s_431514f93dff7d::t_7821a431eee78e 1-83,86-273,275-314,319-340,343-545,547-619,622-732
+portfolio/src/scripts/workbench/data.ts
+  s_431514f93dff7d::t_8325eb056bc163 1-47
+portfolio/src/styles/markdown.css
+  s_431514f93dff7d::t_1b7db9920723fc 108-110
+  s_431514f93dff7d::t_c2d63e07ded5b8 43-45
+  s_431514f93dff7d::t_b53078626b8d1a 1-42,46-107
+portfolio/src/content/sections/projects.md
+  s_431514f93dff7d::t_3f9c40848a3a2d 1-4,6-12,14-20,22-28,30-35
+  s_431514f93dff7d::t_1388e0c4c42a96 5,13,21,29
+portfolio/src/icons/icon.ts
+  s_431514f93dff7d::t_9a3240425da37a 1-27
+portfolio/src/scripts/workbench/quickInput.ts
+  s_431514f93dff7d::t_99efbb5e7ad69f 1-254
+portfolio/src/components/workbench/Sidebar.astro
+  s_431514f93dff7d::t_1b7db9920723fc 174,177
+  s_431514f93dff7d::t_8108a144b9f4f7 1-173,175-176,178-244
+portfolio/src/components/workbench/TitleBar.astro
+  s_431514f93dff7d::t_56bdfdf663ee42 1-32
+portfolio/src/icons/codicons.ts
+  s_431514f93dff7d::t_370cb749c9647c 1-75,83-85
+  s_431514f93dff7d::t_a6baecabbb7a56 76-82
+portfolio/src/components/workbench/IconSprite.astro
+  s_431514f93dff7d::t_57ca58c0ed7e60 1-35
+portfolio/src/pages/[section].astro
+  s_431514f93dff7d::t_79c2761966be04 6,28
+portfolio/src/scripts/workbench/terminal.ts
+  s_431514f93dff7d::t_74e9e24cae9e39 147
+  s_431514f93dff7d::t_0f2457301c4917 39
+  s_431514f93dff7d::t_5108eb2f8c32e5 47
+  s_431514f93dff7d::t_de0f938eb2cd69 125
+  s_431514f93dff7d::t_fcd036b529f560 1-38,40-46,48-124,126-146,148-237,239-315,317-340
+  s_431514f93dff7d::t_918b4e9b375976 238,316
+portfolio/src/scripts/workbench/output.ts
+  s_431514f93dff7d::t_b1baf9675cbd10 1-19
+portfolio/src/data/portfolioFiles.ts
+  s_431514f93dff7d::t_885fbf61261ee6 112-116,118-145,147-153,156
+  s_431514f93dff7d::t_918b4e9b375976 29,40,51,106,160
+portfolio/src/scripts/workbench/notify.ts
+  s_431514f93dff7d::t_0f66e1627a95e0 1-55
+portfolio/scripts/generate-og.mjs
+  s_431514f93dff7d::t_3bcb36004a03ca 101-104
+  s_431514f93dff7d::t_918b4e9b375976 76,100,214
+portfolio/src/data/docs.ts
+  s_431514f93dff7d::t_41562c9c3823de 1-19
+README.md
+  s_431514f93dff7d::t_918b4e9b375976 3,7,13-14
+portfolio/src/content/sections/experience.md
+  s_431514f93dff7d::t_918b4e9b375976 3,5-8,11,15
+  s_431514f93dff7d::t_318fc5859c3498 1-2,4,9-10,12-14,16-49
+portfolio/src/scripts/workbench/layout.ts
+  s_431514f93dff7d::t_240415c5f339ef 1-199
+portfolio/src/components/workbench/Panel.astro
+  s_431514f93dff7d::t_dd5c2c135bd260 1-42
+portfolio/src/components/workbench/ActivityBar.astro
+  s_431514f93dff7d::t_cda187a7277f04 1-37
+portfolio/src/scripts/workbench/minimap.ts
+  s_431514f93dff7d::t_f4dc5f45d1ddd0 1-122
+portfolio/src/content/sections/readme.md
+  s_431514f93dff7d::t_b7fc8ceb8b7018 1-4,6-12,14-38
+  s_431514f93dff7d::t_918b4e9b375976 5,13
+portfolio/src/layouts/BaseLayout.astro
+  s_431514f93dff7d::t_79c2761966be04 2-4,129
+  s_431514f93dff7d::t_918b4e9b375976 17,19,23,52,55-56,83,96
+portfolio/src/components/workbench/EditorGroup.astro
+  s_431514f93dff7d::t_dbc0fcc5dbaa2e 1-126
+portfolio/src/content.config.ts
+  s_431514f93dff7d::t_73801d225d2b3b 1-10
+portfolio/src/content/sections/intro.md
+  s_431514f93dff7d::t_918b4e9b375976 9
+  s_431514f93dff7d::t_e0b688fee8b456 1-8,10-29
+portfolio/src/components/workbench/Workbench.astro
+  s_431514f93dff7d::t_41562c9c3823de 76
+  s_431514f93dff7d::t_704fec7bbf8f58 1-75,77-80
+portfolio/src/scripts/workbench/editor.ts
+  s_431514f93dff7d::t_61f10a085348ff 227-232,242-244,324-325,372,562-568
+  s_431514f93dff7d::t_1b7db9920723fc 399
+  s_431514f93dff7d::t_ad1f9b0414601d 1-226,233-241,245-323,326-371,373-398,400-561,569-635
+portfolio/src/content/sections/side-projects.md
+  s_431514f93dff7d::t_b7606ac3279086 1-27
+portfolio/src/content/sections/skills.md
+  s_431514f93dff7d::t_812cffb4447bfb 1-12
+portfolio/src/content/sections/services.md
+  s_431514f93dff7d::t_a8eb4438241f72 1-4,6-8,10-12,14-16,18-25
+  s_431514f93dff7d::t_1388e0c4c42a96 5,9,13,17
+portfolio/src/pages/index.astro
+  s_431514f93dff7d::t_79c2761966be04 3,7
+portfolio/src/scripts/workbench/commands.ts
+  s_431514f93dff7d::t_60524501ce32d7 1-32
+portfolio/src/styles/source.css
+  s_431514f93dff7d::t_0e9a0548a0cbad 1-59
+portfolio/src/scripts/workbench/search.ts
+  s_431514f93dff7d::t_61f10a085348ff 40-41
+  s_431514f93dff7d::t_d7973c8bf4c3d8 1-39,42-174
+portfolio/src/scripts/workbench/share.ts
+  s_431514f93dff7d::t_b997f67b526952 1-38
+portfolio/src/scripts/workbench/menu.ts
+  s_431514f93dff7d::t_705d93c9371878 1-98
+portfolio/src/data/career.ts
+  s_431514f93dff7d::t_0ae423d704a17c 1-11,13-28
+  s_431514f93dff7d::t_918b4e9b375976 12
+portfolio/src/scripts/workbench/main.ts
+  s_431514f93dff7d::t_51f17e576fea47 1-333
+portfolio/src/components/workbench/WelcomePage.astro
+  s_431514f93dff7d::t_918b4e9b375976 17
+  s_431514f93dff7d::t_5ff0dcdda4a7d6 1-16,18-79
+portfolio/astro.config.mjs
+  s_431514f93dff7d::t_73801d225d2b3b 4-18,25-29
+portfolio/src/components/workbench/StatusBar.astro
+  s_431514f93dff7d::t_519d3d0fe40b2a 1-36
+portfolio/src/pages/404.astro
+  s_431514f93dff7d::t_79c2761966be04 3,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "84292fb7b51a01d07a792cbaef9ec8edc550b492",
+  "prompts": {},
+  "sessions": {
+    "s_431514f93dff7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3880a563-0cc8-4211-969f-6f13a65d10a8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
