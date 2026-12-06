@@ -1,0 +1,19 @@
+README.md
+  s_431514f93dff7d::t_df7dd4d7c0ed4f 3,7,13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c23e4514be8aa7a187b13fe59b47a4376d616c97",
+  "prompts": {},
+  "sessions": {
+    "s_431514f93dff7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3880a563-0cc8-4211-969f-6f13a65d10a8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
