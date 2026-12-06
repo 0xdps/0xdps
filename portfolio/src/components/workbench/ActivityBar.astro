@@ -1,0 +1,37 @@
+---
+import { codicon } from '../../icons/icon';
+import type { CodiconName } from '../../icons/codicons';
+
+const top: { view: string; icon: CodiconName; title: string }[] = [
+  { view: 'explorer', icon: 'files', title: 'Explorer (⇧⌘E)' },
+  { view: 'search', icon: 'search', title: 'Search (⇧⌘F)' },
+  { view: 'scm', icon: 'source-control', title: 'Source Control (⌃⇧G)' },
+  { view: 'debug', icon: 'debug-alt', title: 'Run and Debug (⇧⌘D)' },
+  { view: 'extensions', icon: 'extensions', title: 'Extensions (⇧⌘X)' },
+];
+---
+
+<nav class="activitybar" aria-label="Activity bar">
+  <div class="activity-top" role="tablist" aria-orientation="vertical">
+    {top.map((item, i) => (
+      <button
+        class:list={['activity-item', { 'is-active': i === 0 }]}
+        role="tab"
+        aria-selected={i === 0 ? 'true' : 'false'}
+        data-view={item.view}
+        title={item.title}
+        aria-label={item.title}
+      >
+        <Fragment set:html={codicon(item.icon, 24)} />
+      </button>
+    ))}
+  </div>
+  <div class="activity-bottom">
+    <button class="activity-item" data-menu="accounts" title="Accounts" aria-label="Accounts" aria-haspopup="menu">
+      <Fragment set:html={codicon('account', 24)} />
+    </button>
+    <button class="activity-item" data-menu="manage" title="Manage" aria-label="Manage" aria-haspopup="menu">
+      <Fragment set:html={codicon('settings-gear', 24)} />
+    </button>
+  </div>
+</nav>

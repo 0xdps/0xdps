@@ -1,16 +1,17 @@
 # Hi, I'm Devendra Pratap Singh 👋
 
-**Principal Software Engineer @ Spinny | Backend & Cloud Systems | Ex-Zynga (FarmVille) | Ex-BookMyShow**
+**Engineering Manager @ Paytm | System Architect | Backend & Cloud Systems | Ex-Spinny | Ex-Zynga (FarmVille) | Ex-BookMyShow**
 
 > Turning complex problems into simple, scalable systems.
 
-I'm a software engineer with **10+ years of professional experience** in backend development, distributed systems, and cloud infrastructure. Currently at Spinny, building scalable automotive-tech solutions. Specialized in backend architecture, cloud platforms, and engineering leadership. I value pragmatic trade-offs, system scalability, and clean design.
+I'm a software engineer with **10+ years of professional experience** in backend development, distributed systems, and cloud infrastructure. Currently an Engineering Manager at Paytm, India's leading digital payments and financial services platform. Specialized in backend architecture, cloud platforms, and engineering leadership. I value pragmatic trade-offs, system scalability, and clean design.
 
 🌍 Based in India • 🌱 Vegetarian • 💡 Believes good engineering is about clarity — in systems and in communication
 
 ## 🚀 About Me
 
-- 💼 Currently at **Spinny**, building backend systems for India's largest used car platform
+- 💼 Currently an **Engineering Manager at Paytm**, India's leading digital payments & financial services platform
+- 🚗 Principal Engineer at **Spinny** (India's largest used car platform), leading a team of 11 on runtime upgrades, observability and large-scale data migrations
 - 🎮 Spent 5 years at **Zynga** working on FarmVille 2 & 3, optimizing performance for millions of players
 - 🏏 Led engineering initiatives at **Fancraze** (Official Cricket NFT Provider), managing cloud migration and system re-architecture
 - 🎫 Developed identity management systems and monitoring tools at **BookMyShow**

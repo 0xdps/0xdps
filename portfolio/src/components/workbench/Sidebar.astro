@@ -1,0 +1,244 @@
+---
+import { codicon, fileIcon } from '../../icons/icon';
+import type { CodiconName } from '../../icons/codicons';
+import { explorerFiles, fileHref } from '../../data/portfolioFiles';
+import { career, LINKS } from '../../data/career';
+import type { Doc } from '../../data/docs';
+
+interface Props {
+  docs: Doc[];
+  activeId: string;
+}
+const { docs, activeId } = Astro.props;
+
+const installed: { name: string; desc: string; publisher: string; icon: CodiconName; href: string }[] = [
+  { name: 'Astro', desc: 'The web framework this portfolio is built with', publisher: 'withastro', icon: 'rocket', href: 'https://astro.build' },
+  { name: 'Shiki', desc: 'Syntax highlighting with VS Code’s own themes', publisher: 'shikijs', icon: 'sparkle', href: 'https://shiki.style' },
+  { name: 'Codicons', desc: 'VS Code icons by Microsoft · CC BY 4.0', publisher: 'microsoft', icon: 'star-full', href: 'https://github.com/microsoft/vscode-codicons' },
+];
+const recommended: { name: string; desc: string; publisher: string; icon: CodiconName; href: string; cta: string }[] = [
+  { name: 'Book a Session', desc: 'Mock interviews, mentorship & design reviews', publisher: 'topmate', icon: 'calendar', href: LINKS.topmate, cta: 'Book' },
+  { name: 'LinkedIn', desc: 'Connect with Devendra', publisher: 'linkedin', icon: 'person', href: LINKS.linkedin, cta: 'Connect' },
+  { name: 'GitHub', desc: 'Open-source work and side projects', publisher: 'github', icon: 'github', href: LINKS.github, cta: 'Follow' },
+  { name: 'Medium', desc: 'Writing about engineering', publisher: 'medium', icon: 'book', href: LINKS.medium, cta: 'Read' },
+  { name: 'X / Twitter', desc: 'Short-form thoughts', publisher: 'x', icon: 'twitter', href: LINKS.twitter, cta: 'Follow' },
+  { name: 'Email', desc: LINKS.email, publisher: 'mail', icon: 'mail', href: `mailto:${LINKS.email}`, cta: 'Write' },
+];
+---
+
+<aside class="sidebar" id="sidebar" aria-label="Side bar">
+  <!-- Explorer -->
+  <section class="sidebar-view" data-view="explorer" aria-label="Explorer">
+    <div class="view-title">
+      <span>Explorer</span>
+      <div class="view-title-actions">
+        <button class="action" data-menu="explorer-more" title="Views and More Actions…" aria-label="More actions"><Fragment set:html={codicon('ellipsis')} /></button>
+      </div>
+    </div>
+
+    <div class="pane is-expanded grow" data-pane="folder">
+      <div class="pane-header" role="button" tabindex="0" aria-expanded="true">
+        <span class="twistie"><Fragment set:html={codicon('chevron-down')} /></span>
+        <span class="pane-title">0xdps</span>
+        <span class="pane-actions">
+          <button class="action" data-command="workspace.readonly" title="New File…" aria-label="New file"><Fragment set:html={codicon('new-file')} /></button>
+          <button class="action" data-command="workspace.readonly" title="New Folder…" aria-label="New folder"><Fragment set:html={codicon('new-folder')} /></button>
+          <button class="action" data-command="workspace.refresh" title="Refresh Explorer" aria-label="Refresh explorer"><Fragment set:html={codicon('refresh')} /></button>
+          <button class="action" data-command="workspace.collapse" title="Collapse Folders in Explorer" aria-label="Collapse folders"><Fragment set:html={codicon('collapse-all')} /></button>
+        </span>
+      </div>
+      <div class="pane-body">
+        <ul class="tree-children" role="tree" aria-label="Files">
+          {explorerFiles.map(file => (
+            <li role="none">
+              <a
+                class:list={['tree-row', { 'is-selected': file.id === activeId }]}
+                role="treeitem"
+                href={fileHref(file.id)}
+                data-file-id={file.id}
+                data-open="preview"
+                aria-current={file.id === activeId ? 'page' : undefined}
+                title={`0xdps/${file.name} — ${file.description}`}
+                style="--indent: 1"
+              >
+                <Fragment set:html={fileIcon(file.name)} />
+                <span class="label">{file.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="pane is-expanded" data-pane="outline">
+      <div class="pane-header" role="button" tabindex="0" aria-expanded="true">
+        <span class="twistie"><Fragment set:html={codicon('chevron-down')} /></span>
+        <span class="pane-title">Outline</span>
+        <span class="pane-actions">
+          <button class="action" data-command="outline.collapse" title="Collapse All" aria-label="Collapse outline"><Fragment set:html={codicon('collapse-all')} /></button>
+        </span>
+      </div>
+      <div class="pane-body outline-body">
+        <p class="pane-message" data-outline-empty hidden={docs.some(d => d.file.id === activeId)}>The active editor cannot provide outline information.</p>
+        {docs.map(doc => (
+          <ul class="outline-list" role="tree" data-outline-for={doc.file.id} hidden={doc.file.id !== activeId} aria-label={`Outline of ${doc.file.name}`}>
+            {doc.headings.map(h => (
+              <li role="none">
+                <a
+                  class="tree-row outline-row"
+                  role="treeitem"
+                  href={`${fileHref(doc.file.id)}#${h.slug}`}
+                  data-heading={h.slug}
+                  data-line={h.line}
+                  style={`--indent: ${h.depth}`}
+                  title={h.text}
+                >
+                  <Fragment set:html={codicon('symbol-string')} />
+                  <span class="label">{h.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+
+    <div class="pane" data-pane="timeline">
+      <div class="pane-header" role="button" tabindex="0" aria-expanded="false">
+        <span class="twistie"><Fragment set:html={codicon('chevron-down')} /></span>
+        <span class="pane-title">Timeline</span>
+      </div>
+      <div class="pane-body">
+        <ul class="timeline-list">
+          {career.map(c => (
+            <li>
+              <a class="tree-row" href={c.href} data-career-link style="--indent: 1" title={c.message}>
+                <Fragment set:html={codicon('git-commit')} />
+                <span class="label">{c.message.replace(/^\w+: /, '')}</span>
+                <span class="description">{c.date}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <section class="sidebar-view" data-view="search" aria-label="Search" hidden>
+    <div class="view-title">
+      <span>Search</span>
+      <div class="view-title-actions">
+        <button class="action" data-command="search.clear" title="Clear Search Results" aria-label="Clear search results"><Fragment set:html={codicon('clear-all')} /></button>
+        <button class="action" data-command="search.collapse" title="Collapse All" aria-label="Collapse all results"><Fragment set:html={codicon('collapse-all')} /></button>
+      </div>
+    </div>
+    <div class="search-box">
+      <div class="input-box">
+        <input type="text" id="search-input" placeholder="Search" aria-label="Search" spellcheck="false" autocomplete="off" />
+        <div class="toggles">
+          <button class="input-toggle" data-search-toggle="case" aria-pressed="false" title="Match Case (⌥⌘C)" aria-label="Match case"><Fragment set:html={codicon('case-sensitive')} /></button>
+          <button class="input-toggle" data-search-toggle="word" aria-pressed="false" title="Match Whole Word (⌥⌘W)" aria-label="Match whole word"><Fragment set:html={codicon('whole-word')} /></button>
+          <button class="input-toggle" data-search-toggle="regex" aria-pressed="false" title="Use Regular Expression (⌥⌘R)" aria-label="Use regular expression"><Fragment set:html={codicon('regex')} /></button>
+        </div>
+      </div>
+    </div>
+    <p class="search-summary" id="search-summary" aria-live="polite"></p>
+    <div class="pane-body search-results" id="search-results" role="tree" aria-label="Search results"></div>
+  </section>
+
+  <!-- Source Control -->
+  <section class="sidebar-view" data-view="scm" aria-label="Source Control" hidden>
+    <div class="view-title"><span>Source Control</span></div>
+    <div class="pane is-expanded" data-pane="scm-repo">
+      <div class="pane-header" role="button" tabindex="0" aria-expanded="true">
+        <span class="twistie"><Fragment set:html={codicon('chevron-down')} /></span>
+        <span class="pane-title">Repository</span>
+      </div>
+      <div class="pane-body">
+        <div class="pane-message">
+          This portfolio is open source. Browse the code, the commit history and how it's built.
+          <a class="button block" href={LINKS.repo} target="_blank" rel="noopener">
+            <Fragment set:html={codicon('github')} /> Open on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="pane is-expanded grow" data-pane="scm-graph">
+      <div class="pane-header" role="button" tabindex="0" aria-expanded="true">
+        <span class="twistie"><Fragment set:html={codicon('chevron-down')} /></span>
+        <span class="pane-title">Graph</span>
+      </div>
+      <div class="pane-body">
+        <ul>
+          {career.map(c => (
+            <li>
+              <a class="tree-row" href={c.href} data-career-link style="--indent: 1" title={`${c.hash} ${c.message} (${c.date})`}>
+                <Fragment set:html={codicon('git-commit')} />
+                <span class="label">{c.message}</span>
+                <span class="description">{c.date}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Run and Debug -->
+  <section class="sidebar-view" data-view="debug" aria-label="Run and Debug" hidden>
+    <div class="view-title"><span>Run and Debug</span></div>
+    <div class="pane-message">
+      <button class="button block" data-command="debug.start"><Fragment set:html={codicon('play')} /> Run and Debug</button>
+      <p style="margin-top: 14px">Runs <code>npm run hire</code> in the terminal. To customize Run and Debug, create a <span style="color: var(--link)">launch.json</span> file.</p>
+    </div>
+  </section>
+
+  <!-- Extensions -->
+  <section class="sidebar-view" data-view="extensions" aria-label="Extensions" hidden>
+    <div class="view-title"><span>Extensions</span></div>
+    <div class="search-box">
+      <div class="input-box">
+        <input type="text" id="extensions-filter" placeholder="Search Extensions in Marketplace" aria-label="Filter extensions" spellcheck="false" autocomplete="off" />
+      </div>
+    </div>
+    <div class="pane is-expanded" data-pane="ext-installed">
+      <div class="pane-header" role="button" tabindex="0" aria-expanded="true">
+        <span class="twistie"><Fragment set:html={codicon('chevron-down')} /></span>
+        <span class="pane-title">Installed</span>
+        <span class="badge">{installed.length}</span>
+      </div>
+      <div class="pane-body">
+        {installed.map(ext => (
+          <a class="ext-row" href={ext.href} target="_blank" rel="noopener" data-ext-name={ext.name.toLowerCase()}>
+            <span class="ext-icon"><Fragment set:html={codicon(ext.icon)} /></span>
+            <span class="ext-body">
+              <span class="ext-name">{ext.name}</span>
+              <span class="ext-desc">{ext.desc}</span>
+              <span class="ext-meta"><span class="ext-publisher"><Fragment set:html={codicon('verified-filled')} />{ext.publisher}</span><Fragment set:html={codicon('settings-gear')} /></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="pane is-expanded grow" data-pane="ext-recommended">
+      <div class="pane-header" role="button" tabindex="0" aria-expanded="true">
+        <span class="twistie"><Fragment set:html={codicon('chevron-down')} /></span>
+        <span class="pane-title">Recommended</span>
+        <span class="badge">{recommended.length}</span>
+      </div>
+      <div class="pane-body">
+        {recommended.map(ext => (
+          <a class="ext-row" href={ext.href} target={ext.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener" data-ext-name={ext.name.toLowerCase()}>
+            <span class="ext-icon"><Fragment set:html={codicon(ext.icon)} /></span>
+            <span class="ext-body">
+              <span class="ext-name">{ext.name}</span>
+              <span class="ext-desc">{ext.desc}</span>
+              <span class="ext-meta"><span class="ext-publisher">{ext.publisher}</span><span class="button ext-install">{ext.cta}</span></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</aside>

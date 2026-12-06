@@ -1,0 +1,36 @@
+---
+import { codicon } from '../../icons/icon';
+import { languageOf } from '../../data/portfolioFiles';
+
+interface Props {
+  activeId: string;
+}
+const { activeId } = Astro.props;
+const language = languageOf(activeId);
+const isText = language === 'Markdown';
+---
+
+<footer class="statusbar" aria-label="Status bar">
+  <div class="status-left">
+    <a class="status-item status-remote" href="https://github.com/0xdps/0xdps" target="_blank" rel="noopener" title="0xdps — Open the repository on GitHub">
+      <Fragment set:html={codicon('remote')} />
+    </a>
+    <button class="status-item" data-view-open="scm" title="0xdps (Git) — trunk">
+      <Fragment set:html={codicon('source-control')} />trunk
+    </button>
+    <button class="status-item" data-command="panel.problems" title="No Problems">
+      <Fragment set:html={codicon('error')} />0
+      <Fragment set:html={codicon('warning')} />0
+    </button>
+  </div>
+  <div class="status-right">
+    <button class="status-item wide-only" id="status-cursor" data-command="quickOpen.line" title="Go to Line/Column" hidden>Ln 1, Col 1</button>
+    <span class="status-item wide-only" data-text-only hidden={!isText}>Spaces: 2</span>
+    <span class="status-item wide-only" data-text-only hidden={!isText}>UTF-8</span>
+    <span class="status-item wide-only" data-text-only hidden={!isText}>LF</span>
+    <button class="status-item" id="status-language" data-command="markdown.toggle" title="Select Language Mode" hidden={!language}>{language}</button>
+    <button class="status-item" data-command="notifications.show" title="No Notifications" aria-label="Notifications">
+      <Fragment set:html={codicon('bell')} />
+    </button>
+  </div>
+</footer>

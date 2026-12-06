@@ -1,6 +1,7 @@
 ---
-import '../styles/vscode.css';
-import '../styles/global.css';
+import '../styles/workbench.css';
+import '../styles/markdown.css';
+import '../styles/source.css';
 
 interface Props {
   title?: string;
@@ -13,13 +14,13 @@ interface Props {
   noindex?: boolean;
 }
 
-const DEFAULT_TITLE = 'Devendra Pratap Singh — Principal Software Engineer & System Architect';
+const DEFAULT_TITLE = 'Devendra Pratap Singh — Engineering Manager & System Architect';
 const DEFAULT_SOCIAL_DESCRIPTION =
-  '10+ years building backend systems at scale across automotive, gaming, NFT & entertainment. Ex-Zynga FarmVille, Ex-BookMyShow. Currently Principal Engineer @ Spinny.';
+  '10+ years building backend systems at scale across payments, automotive, gaming, NFT & entertainment. Ex-Spinny, Ex-Zynga FarmVille, Ex-BookMyShow. Currently Engineering Manager @ Paytm.';
 
 const {
   title = DEFAULT_TITLE,
-  description = 'Principal Software Engineer with 10+ years building scalable backend systems across gaming, automotive, NFT, and entertainment. Ex-Zynga FarmVille, Ex-BookMyShow. Currently at Spinny.',
+  description = 'Engineering Manager and system architect with 10+ years building scalable backend systems across payments, gaming, automotive, NFT, and entertainment. Ex-Spinny, Ex-Zynga FarmVille, Ex-BookMyShow. Currently at Paytm.',
   path = '/',
   ogImage = '/og-banner.png',
   ogImageAlt = DEFAULT_TITLE,
@@ -48,11 +49,11 @@ const personSchema = {
     'https://0xdps.medium.com',
     'https://topmate.io/i0xdps',
   ],
-  jobTitle: 'Principal Software Engineer',
+  jobTitle: 'Engineering Manager',
   worksFor: {
     '@type': 'Organization',
-    name: 'Spinny',
-    description: "India's Largest Used Car Platform",
+    name: 'Paytm',
+    description: "India's leading digital payments & financial services platform",
   },
   alumniOf: {
     '@type': 'CollegeOrUniversity',
@@ -79,7 +80,7 @@ const personSchema = {
     'Engineering Leadership',
   ],
   description:
-    'Principal Software Engineer with 10+ years of experience building scalable backend systems across gaming, automotive, NFT, and entertainment industries.',
+    'Engineering Manager and system architect with 10+ years of experience building scalable backend systems across payments, gaming, automotive, NFT, and entertainment industries.',
 };
 ---
 
@@ -92,7 +93,7 @@ const personSchema = {
     <!-- Primary SEO -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="Devendra Pratap Singh, 0xdps, Principal Software Engineer, Backend Engineer, System Design, Distributed Systems, Python, Node.js, Go, Java, Zynga, FarmVille, BookMyShow, Spinny, Cloud Migration, AWS GCP, Engineering Leader, India" />
+    <meta name="keywords" content="Devendra Pratap Singh, 0xdps, Engineering Manager, System Architect, Backend Engineer, System Design, Distributed Systems, Python, Node.js, Go, Java, Zynga, FarmVille, BookMyShow, Spinny, Paytm, Cloud Migration, AWS GCP, Engineering Leader, India" />
     <meta name="author" content="Devendra Pratap Singh" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
@@ -125,7 +126,7 @@ const personSchema = {
     <link rel="apple-touch-icon" href="/favicon.ico" />
 
     <!-- PWA / Theme -->
-    <meta name="theme-color" content="#07090e" />
+    <meta name="theme-color" content="#181818" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -141,13 +142,6 @@ const personSchema = {
       data-host-url="https://analytics.0xlabs.space"
     ></script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fira+Code:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
 
   </head>
   <body>
