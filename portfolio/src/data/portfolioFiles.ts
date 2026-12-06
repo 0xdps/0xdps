@@ -26,7 +26,7 @@ export const portfolioFiles: PortfolioFile[] = [
     folder: '0xdps',
     title: 'README',
     seoDescription:
-      'Quick overview of Devendra Pratap Singh — Principal Software Engineer with 10+ years building backend systems at scale. Where to start, what I do, and how to reach me.',
+      'Quick overview of Devendra Pratap Singh — Engineering Manager & System Architect with 10+ years building backend systems at scale. Where to start, what I do, and how to reach me.',
   },
   {
     id: 'intro',
@@ -37,7 +37,7 @@ export const portfolioFiles: PortfolioFile[] = [
     folder: '0xdps',
     title: 'About',
     seoDescription:
-      'About Devendra Pratap Singh — backend & distributed systems engineer. Ex-Zynga (FarmVille), Ex-BookMyShow, Ex-Fancraze, now Principal Engineer at Spinny.',
+      'About Devendra Pratap Singh — backend & distributed systems engineer. Ex-Spinny, Ex-Zynga (FarmVille), Ex-BookMyShow, Ex-Fancraze, now Engineering Manager at Paytm.',
   },
   {
     id: 'experience',
@@ -48,7 +48,7 @@ export const portfolioFiles: PortfolioFile[] = [
     folder: '0xdps',
     title: 'Experience',
     seoDescription:
-      '10 years across gaming, entertainment, fintech, NFT platforms and automotive tech — Spinny, Fancraze, BookMyShow, Zynga and more.',
+      '10 years across payments, gaming, entertainment, fintech, NFT platforms and automotive tech — Paytm, Spinny, Fancraze, Zynga, BookMyShow and more.',
   },
   {
     id: 'projects',
@@ -103,24 +103,59 @@ export const portfolioFiles: PortfolioFile[] = [
     folder: '0xdps',
     title: 'Resume',
     seoDescription:
-      'Resume of Devendra Pratap Singh — Principal Software Engineer & System Architect. View online or download the PDF.',
+      'Resume of Devendra Pratap Singh — Engineering Manager & System Architect. View online or download the PDF.',
   },
 ];
 
 export const RESUME_PDF = '/Devendra-Pratap-Singh-Resume.pdf';
 
-/** Public URL path of a file's own page. */
-export const fileHref = (id: string) => `/${id}`;
+/** The Welcome page is an editor tab too; it lives at "/". */
+export const WELCOME_ID = 'welcome';
+export const WELCOME_NAME = 'Welcome';
+/** Pseudo-file shown on the 404 page; it has no URL of its own. */
+export const NOT_FOUND_ID = 'not-found';
 
-/** Resolve a URL pathname (e.g. `/experience`, `/experience/`) to a file id, or null. */
-export function fileIdFromPath(pathname: string): string | null {
-  const slug = pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '');
-  return portfolioFiles.some(f => f.id === slug) ? slug : null;
+/** Explorer order: VS Code's default sort, alphabetical and case-insensitive. */
+export const explorerFiles = [...portfolioFiles].sort((a, b) =>
+  a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }),
+);
+
+/** Public URL path of a file's own page (Welcome is the home page). */
+export const fileHref = (id: string) => (id === WELCOME_ID ? '/' : `/${id}`);
+
+/** Display name for any editor id (files, Welcome, 404). */
+export function editorName(id: string): string {
+  if (id === WELCOME_ID) return WELCOME_NAME;
+  if (id === NOT_FOUND_ID) return 'not-found';
+  return portfolioFiles.find(f => f.id === id)?.name ?? id;
 }
 
-/** Document title for a file page (or the home page when no file). */
+/** Language mode shown in the status bar, or '' when there is none. */
+export function languageOf(id: string): string {
+  const name = editorName(id);
+  if (name.endsWith('.md')) return 'Markdown';
+  if (name.endsWith('.pdf')) return 'PDF';
+  return '';
+}
+
+/**
+ * Resolve a URL pathname to an editor id, or null. Accepts the clean URL
+ * (`/experience`), a file name as written in Markdown links (`./README.md`,
+ * `/resume.pdf`) and `.html`; `/` is the Welcome page.
+ */
+export function fileIdFromPath(pathname: string): string | null {
+  const slug = pathname.replace(/^[./]+|\/+$/g, '').replace(/\.html$/, '');
+  if (slug === '' || slug === 'index') return WELCOME_ID;
+  const lower = slug.toLowerCase();
+  const byId = portfolioFiles.find(f => f.id === lower);
+  if (byId) return byId.id;
+  const byName = portfolioFiles.find(f => f.name.toLowerCase() === lower);
+  return byName ? byName.id : null;
+}
+
+/** Document title for a page (Welcome / home when no file). */
 export function pageTitle(file?: PortfolioFile | null): string {
   return file
     ? `${file.title} — ${SITE_NAME}`
-    : `${SITE_NAME} — Principal Software Engineer & System Architect`;
+    : `${SITE_NAME} — Engineering Manager & System Architect`;
 }

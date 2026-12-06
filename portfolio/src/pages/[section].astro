@@ -3,7 +3,7 @@
 // Each renders the same VS Code shell with that file already open, so links
 // are shareable, refresh-safe and get their own title + social preview.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import VSCodeLayout from '../components/vscode/VSCodeLayout.astro';
+import Workbench from '../components/workbench/Workbench.astro';
 import { portfolioFiles, fileHref, pageTitle, type PortfolioFile } from '../data/portfolioFiles';
 
 export function getStaticPaths() {
@@ -25,5 +25,5 @@ const title = pageTitle(file);
   ogImage={`/og/${file.id}.png`}
   ogImageAlt={title}
 >
-  <VSCodeLayout activeId={file.id} />
+  <Workbench activeId={file.id} />
 </BaseLayout>

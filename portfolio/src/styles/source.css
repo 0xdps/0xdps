@@ -1,0 +1,59 @@
+/* =============================================================================
+   Source view — the Markdown file as VS Code's text editor shows it:
+   gutter line numbers, current-line highlight, word wrap (VS Code's default for
+   Markdown) and a minimap. Syntax colours come from Shiki's "dark-plus" theme.
+============================================================================= */
+.source-view { overflow: hidden; }
+.source-scroll { flex: 1; overflow: auto; min-width: 0; }
+.source-scroll pre.astro-code {
+  margin: 0;
+  padding: 0 0 50vh;
+  background: transparent !important;
+  overflow: visible !important;
+  font: 13px/19px var(--font-mono);
+  counter-reset: line;
+}
+.source-scroll pre.astro-code code { display: block; white-space: normal; }
+.source-scroll .line {
+  display: block;
+  position: relative;
+  min-height: 19px;
+  padding: 0 24px 0 66px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  counter-increment: line;
+  cursor: text;
+}
+.source-scroll .line::before {
+  content: counter(line);
+  position: absolute; left: 0; width: 44px;
+  text-align: right;
+  color: var(--line-number);
+  user-select: none;
+}
+.source-scroll .line.is-current { box-shadow: inset 0 0 0 1px var(--line-highlight); background: rgba(255, 255, 255, 0.02); }
+.source-scroll .line.is-current::before { color: var(--line-number-active); }
+.source-scroll .line.is-flash { animation: line-flash 1.4s ease-out; }
+@keyframes line-flash { 0%, 40% { background: rgba(234, 92, 0, 0.25); } }
+
+/* Minimap */
+.minimap {
+  position: relative;
+  width: 72px; flex-shrink: 0;
+  box-shadow: -6px 0 6px -6px rgba(0, 0, 0, 0.6);
+  cursor: default;
+}
+.minimap canvas { display: block; position: absolute; top: 0; left: 0; }
+.minimap-slider {
+  position: absolute; left: 0; right: 0;
+  background: rgba(121, 121, 121, 0.2);
+  opacity: 0; transition: opacity 0.1s;
+}
+.minimap:hover .minimap-slider, .minimap.is-dragging .minimap-slider { opacity: 1; }
+.minimap-slider:hover, .minimap.is-dragging .minimap-slider { background: rgba(100, 100, 100, 0.35); }
+
+@media (max-width: 700px) {
+  .minimap { display: none; }
+  .source-scroll .line { padding-left: 46px; padding-right: 12px; }
+  .source-scroll .line::before { width: 30px; }
+}

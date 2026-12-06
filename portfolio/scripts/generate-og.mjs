@@ -73,7 +73,7 @@ const svg = `
   <text x="182" y="316" font-family="ui-monospace,monospace" font-size="22" fill="#58a6ff">@0xdps</text>
 
   <!-- Role -->
-  <text x="182" y="352" font-family="ui-sans-serif,sans-serif" font-size="22" fill="#7d8590">Principal Software Engineer · System Architect</text>
+  <text x="182" y="352" font-family="ui-sans-serif,sans-serif" font-size="22" fill="#7d8590">Engineering Manager · System Architect</text>
 
   <!-- Divider -->
   <line x1="180" y1="376" x2="1100" y2="376" stroke="#30363d" stroke-width="1"/>
@@ -97,11 +97,11 @@ const svg = `
 
   <line x1="766" y1="406" x2="766" y2="460" stroke="#30363d" stroke-width="1"/>
 
-  <!-- Currently @ Spinny -->
-  <text x="906" y="428" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#e6edf3">@ Spinny</text>
-  <circle cx="800" cy="435" r="5" fill="#28c840"/>
-  <text x="814" y="439" font-family="ui-sans-serif,sans-serif" font-size="14" fill="#7d8590">Currently</text>
-  <text x="906" y="454" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#484f58">Principal Engineer</text>
+  <!-- Currently @ Paytm -->
+  <circle cx="808" cy="421" r="5" fill="#28c840"/>
+  <text x="822" y="426" font-family="ui-sans-serif,sans-serif" font-size="14" fill="#7d8590">Currently</text>
+  <text x="896" y="427" font-family="ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#e6edf3">@ Paytm</text>
+  <text x="808" y="454" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#484f58">Engineering Manager</text>
 
   <!-- Divider -->
   <line x1="180" y1="480" x2="1100" y2="480" stroke="#30363d" stroke-width="1"/>
@@ -211,7 +211,7 @@ function sectionSvg(file) {
   <circle cx="124" cy="560" r="28" fill="#161b22" stroke="#30363d" stroke-width="2"/>
   <text x="124" y="567" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="#58a6ff">DPS</text>
   <text x="168" y="553" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="#e6edf3">Devendra Pratap Singh</text>
-  <text x="168" y="581" font-family="ui-sans-serif,sans-serif" font-size="17" fill="#7d8590">Principal Software Engineer · System Architect</text>
+  <text x="168" y="581" font-family="ui-sans-serif,sans-serif" font-size="17" fill="#7d8590">Engineering Manager · System Architect</text>
   <text x="1104" y="568" text-anchor="end" font-family="ui-monospace,monospace" font-size="20" fill="#58a6ff">${esc(url)}</text>
 </svg>`.trim();
 }

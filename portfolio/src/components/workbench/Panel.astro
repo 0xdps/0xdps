@@ -1,0 +1,42 @@
+---
+import { codicon } from '../../icons/icon';
+
+const tabs = [
+  { id: 'problems', label: 'Problems' },
+  { id: 'output', label: 'Output' },
+  { id: 'debug-console', label: 'Debug Console' },
+  { id: 'terminal', label: 'Terminal' },
+  { id: 'ports', label: 'Ports' },
+];
+---
+
+<section class="panel" id="panel" aria-label="Panel" hidden>
+  <div class="panel-header">
+    <div class="panel-tabs" role="tablist">
+      {tabs.map(t => (
+        <button class:list={['panel-tab', { 'is-active': t.id === 'terminal' }]} role="tab" data-panel-tab={t.id} aria-selected={t.id === 'terminal' ? 'true' : 'false'}>{t.label}</button>
+      ))}
+    </div>
+    <div class="panel-actions">
+      <span class="shell-label" data-when-panel="terminal"><Fragment set:html={codicon('terminal')} />zsh</span>
+      <button class="action" data-command="terminal.new" data-when-panel="terminal" title="New Terminal (⌃⇧`)" aria-label="New terminal"><Fragment set:html={codicon('add')} /></button>
+      <button class="action" data-command="terminal.kill" data-when-panel="terminal" title="Kill Terminal" aria-label="Kill terminal"><Fragment set:html={codicon('trash')} /></button>
+      <button class="action" data-command="panel.maximize" title="Maximize Panel Size" aria-label="Maximize panel"><Fragment set:html={codicon('chevron-up')} /></button>
+      <button class="action" data-command="view.togglePanel" title="Hide Panel (⌘J)" aria-label="Hide panel"><Fragment set:html={codicon('close')} /></button>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="panel-view" data-panel-view="problems">
+      <p class="pane-message">No problems have been detected in the workspace.</p>
+    </div>
+    <div class="panel-view" data-panel-view="output" id="output-view"></div>
+    <div class="panel-view" data-panel-view="debug-console">
+      <p class="pane-message">Run <code>npm run hire</code> from <b>Run and Debug</b> to start a session.</p>
+    </div>
+    <div class="panel-view terminal is-active" data-panel-view="terminal" id="terminal" role="log" aria-label="Terminal"></div>
+    <div class="panel-view" data-panel-view="ports">
+      <p class="pane-message">No forwarded ports. Forward a port to access your running services locally.</p>
+      <button class="button" data-command="ports.forward">Forward a Port</button>
+    </div>
+  </div>
+</section>

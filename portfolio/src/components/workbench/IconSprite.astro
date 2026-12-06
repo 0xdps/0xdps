@@ -1,0 +1,35 @@
+---
+// One inline SVG sprite per page: every codicon the site uses plus the file-type
+// icons. Icons elsewhere are `<svg><use href="#ci-name"/></svg>` (see icons/icon.ts).
+import { CODICONS } from '../../icons/codicons';
+
+const symbols = Object.entries(CODICONS)
+  .map(([name, [viewBox, body]]) => `<symbol id="ci-${name}" viewBox="${viewBox}">${body}</symbol>`)
+  .join('');
+---
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <Fragment set:html={symbols} />
+
+  <!-- File-type icons, in the style of VS Code's default "Seti" theme -->
+  <symbol id="fi-markdown" viewBox="0 0 16 16">
+    <path fill="#519aba" d="M1.5 11.5v-7h1.8l1.7 2.4 1.7-2.4h1.8v7H6.7V7.3L5 9.6 3.3 7.3v4.2zM11 4.5h1.6v3.7h1.9L11.8 12 9.1 8.2H11z" />
+  </symbol>
+  <symbol id="fi-readme" viewBox="0 0 16 16">
+    <path fill="#519aba" fill-rule="evenodd" d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Zm.9 9.6H7.1V7h1.8Zm0-5.5H7.1V4.4h1.8Z" />
+  </symbol>
+  <symbol id="fi-pdf" viewBox="0 0 16 16">
+    <path fill="#cc3e44" d="M3.5 1.5h6l3 3v10h-9z" />
+    <path fill="#1f1f1f" opacity=".35" d="M9.5 1.5v3h3z" />
+    <path fill="#1f1f1f" d="M5 8.2h6v1H5zm0 2h6v1H5zm0-4h3v1H5z" opacity=".55" />
+  </symbol>
+  <symbol id="fi-default" viewBox="0 0 16 16">
+    <path fill="#d4d7d6" d="M4 2h5l3 3v9H4z" opacity=".75" />
+  </symbol>
+  <symbol id="fi-welcome" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#07090e" />
+    <rect width="64" height="64" rx="14" fill="none" stroke="#22d3ee" stroke-width="3" opacity=".5" />
+    <path fill="#e2e8f0" d="M10 18h8.5c7.6 0 12 5 12 14s-4.4 14-12 14H10zm6 5v18h2.3c3.9 0 6-3.1 6-9s-2.1-9-6-9z" />
+    <path fill="#22d3ee" d="M34 18h9.5c5.8 0 9.5 3.1 9.5 8.5S49.3 35 43.5 35H40v11h-6zm6 5v7h3.2c2.3 0 3.8-1.2 3.8-3.5S45.5 23 43.2 23z" />
+  </symbol>
+</svg>

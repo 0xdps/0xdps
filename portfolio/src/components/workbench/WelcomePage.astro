@@ -1,0 +1,79 @@
+---
+// Laid out like VS Code's "Welcome" (Get Started) page: Start, Recent, Walkthroughs.
+import { codicon, fileIcon } from '../../icons/icon';
+import { explorerFiles, fileHref } from '../../data/portfolioFiles';
+import { LINKS } from '../../data/career';
+
+const recent = explorerFiles.filter(f => f.icon !== 'pdf');
+---
+
+<div class="welcome">
+  <div class="welcome-inner">
+    <header class="welcome-header">
+      <div class="welcome-product">
+        <img class="welcome-avatar" src="/assets/profile/profile.webp" alt="" width="64" height="64" />
+        <div>
+          <h1 class="welcome-title">Devendra Pratap Singh</h1>
+          <p class="welcome-subtitle">Engineering Manager · System Architect</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="welcome-columns">
+      <div>
+        <section class="welcome-section" aria-labelledby="welcome-start">
+          <h2 id="welcome-start">Start</h2>
+          <ul class="welcome-list">
+            <li><a class="welcome-link" href={fileHref('readme')} data-file-id="readme"><Fragment set:html={fileIcon('README.md')} />Open README.md…</a></li>
+            <li><a class="welcome-link" href="/resume.pdf" download><Fragment set:html={codicon('cloud-download')} />Download Resume…</a></li>
+            <li><a class="welcome-link" href={LINKS.topmate} target="_blank" rel="noopener"><Fragment set:html={codicon('calendar')} />Book a Call…</a></li>
+            <li><a class="welcome-link" href={`mailto:${LINKS.email}`}><Fragment set:html={codicon('mail')} />Send an Email…</a></li>
+            <li><button class="welcome-link" data-command="terminal.toggle"><Fragment set:html={codicon('terminal')} />Open Terminal…</button></li>
+          </ul>
+        </section>
+
+        <section class="welcome-section" aria-labelledby="welcome-recent">
+          <h2 id="welcome-recent">Recent</h2>
+          <ul class="welcome-recent">
+            {recent.map(f => (
+              <li>
+                <a class="welcome-link" href={fileHref(f.id)} data-file-id={f.id}>{f.name}</a>
+                <span class="path">~/0xdps · {f.description}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section class="welcome-section" aria-labelledby="welcome-walkthroughs">
+        <h2 id="welcome-walkthroughs">Walkthroughs</h2>
+        <button class="walkthrough featured" data-walkthrough="tour">
+          <Fragment set:html={codicon('star-full')} />
+          <span class="walkthrough-body">
+            <span class="walkthrough-title">Get to know Devendra<span class="welcome-badge">Featured</span></span>
+            <span class="walkthrough-desc" style="display:block">Who I am, where I've worked, what I've built and the tools I use — four short files.</span>
+            <span class="walkthrough-progress" style="display:block" aria-hidden="true"><span id="tour-progress"></span></span>
+          </span>
+        </button>
+        <button class="walkthrough" data-walkthrough="hire">
+          <Fragment set:html={codicon('briefcase')} />
+          <span class="walkthrough-body">
+            <span class="walkthrough-title">Work with me</span>
+            <span class="walkthrough-desc" style="display:block">Mentorship, mock interviews and system design reviews — or grab the résumé.</span>
+          </span>
+        </button>
+        <button class="walkthrough" data-walkthrough="tips">
+          <Fragment set:html={codicon('lightbulb')} />
+          <span class="walkthrough-body">
+            <span class="walkthrough-title">Find your way around</span>
+            <span class="walkthrough-desc" style="display:block">This portfolio works like VS Code: <kbd>⌘</kbd><kbd>P</kbd> to open files, <kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd> for commands, <kbd>⌃</kbd><kbd>`</kbd> for a terminal.</span>
+          </span>
+        </button>
+      </section>
+    </div>
+
+    <footer class="welcome-footer">
+      <label><input type="checkbox" id="welcome-on-startup" checked /> Show welcome page on startup</label>
+    </footer>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+---
+import { codicon } from '../../icons/icon';
+---
+
+<header class="titlebar">
+  <div class="titlebar-left">
+    <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+    <button class="action titlebar-menu-btn" id="drawer-toggle" title="Explorer" aria-label="Open explorer" aria-controls="drawer" aria-expanded="false">
+      <Fragment set:html={codicon('menu')} />
+    </button>
+  </div>
+
+  <div class="titlebar-center">
+    <div class="titlebar-nav" role="group" aria-label="Navigation">
+      <button class="action" data-command="nav.back" title="Go Back (⌃-)" aria-label="Go back"><Fragment set:html={codicon('arrow-left')} /></button>
+      <button class="action" data-command="nav.forward" title="Go Forward (⌃⇧-)" aria-label="Go forward"><Fragment set:html={codicon('arrow-right')} /></button>
+    </div>
+    <button class="command-center" data-command="quickOpen" title="Search files by name (⌘P) — type > for commands">
+      <Fragment set:html={codicon('search')} />
+      <span class="command-center-label">0xdps</span>
+    </button>
+  </div>
+
+  <div class="titlebar-right">
+    <button class="action layout-toggle-sidebar is-active" data-command="view.toggleSidebar" title="Toggle Primary Side Bar (⌘B)" aria-label="Toggle primary side bar" aria-pressed="true">
+      <Fragment set:html={codicon('layout-sidebar-left')} />
+    </button>
+    <button class="action layout-toggle-panel" data-command="view.togglePanel" title="Toggle Panel (⌘J)" aria-label="Toggle panel" aria-pressed="false">
+      <Fragment set:html={codicon('layout-panel-off')} />
+    </button>
+  </div>
+</header>

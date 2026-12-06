@@ -1,0 +1,80 @@
+---
+// The VS Code-style workbench. Every page renders the whole workspace; `activeId`
+// decides which editor is open on first paint (that page's own URL).
+import { getCollection, render } from 'astro:content';
+import IconSprite from './IconSprite.astro';
+import TitleBar from './TitleBar.astro';
+import ActivityBar from './ActivityBar.astro';
+import Sidebar from './Sidebar.astro';
+import EditorGroup from './EditorGroup.astro';
+import Panel from './Panel.astro';
+import StatusBar from './StatusBar.astro';
+import { portfolioFiles, editorName } from '../../data/portfolioFiles';
+import { career } from '../../data/career';
+
+interface Props {
+  /** Editor open on first paint: 'welcome', a file id, or 'not-found'. */
+  activeId: string;
+}
+const { activeId } = Astro.props;
+
+// Render each Markdown section once: preview HTML, raw source, headings with line numbers.
+const entries = await getCollection('sections');
+const docs = await Promise.all(
+  portfolioFiles
+    .filter(f => f.icon !== 'pdf')
+    .map(async file => {
+      const entry = entries.find(e => e.id === file.id);
+      if (!entry) throw new Error(`Missing content file: src/content/sections/${file.id}.md`);
+      const { Content, headings } = await render(entry);
+      const body = (entry.body ?? '').replace(/\n+$/, '\n');
+      const lines = body.split('\n');
+      // Pair each heading with the source line it is written on.
+      const withLines = headings.map(h => ({ depth: h.depth, slug: h.slug, text: h.text, line: 1 }));
+      let next = 0;
+      lines.forEach((l, i) => {
+        if (next < withLines.length && /^#{1,6}\s/.test(l)) withLines[next++].line = i + 1;
+      });
+      return { file, Content, body, lines, headings: withLines };
+    }),
+);
+
+// Data the client needs for search, the outline, `cat` in the terminal, etc.
+const workspaceData = {
+  files: portfolioFiles.map(f => {
+    const doc = docs.find(d => d.file.id === f.id);
+    return { id: f.id, name: f.name, title: f.title, lines: doc?.lines ?? [], headings: doc?.headings ?? [] };
+  }),
+  career,
+};
+const json = JSON.stringify(workspaceData).replace(/</g, '\\u003c');
+const titleName = editorName(activeId);
+---
+
+<div id="workbench" class="workbench" data-initial-file={activeId}>
+  <IconSprite />
+  <TitleBar />
+  <div class="workbench-body">
+    <div class="drawer" id="drawer">
+      <ActivityBar />
+      <Sidebar docs={docs} activeId={activeId} />
+    </div>
+    <div class="sash sash-sidebar" id="sash-sidebar" role="separator" aria-orientation="vertical" aria-label="Resize side bar"></div>
+    <div class="main-area">
+      <EditorGroup docs={docs} activeId={activeId} />
+      <div class="sash sash-panel" id="sash-panel" role="separator" aria-orientation="horizontal" aria-label="Resize panel" hidden></div>
+      <Panel />
+    </div>
+  </div>
+  <StatusBar activeId={activeId} />
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="notifications" id="notifications" aria-live="polite"></div>
+  <p class="visually-hidden" aria-live="polite" id="title-announcer">{titleName}</p>
+</div>
+
+<script type="application/json" id="workspace-data" is:inline set:html={json} />
+
+<script>
+  import '../../scripts/workbench/main.ts';
+</script>

@@ -1,0 +1,126 @@
+---
+import { Code } from 'astro:components';
+import WelcomePage from './WelcomePage.astro';
+import { codicon, fileIcon } from '../../icons/icon';
+import { portfolioFiles, fileHref, RESUME_PDF } from '../../data/portfolioFiles';
+import { tabHtml, kindOf, actionVisible, EDITOR_ACTIONS } from '../../scripts/workbench/markup';
+import type { Doc } from '../../data/docs';
+
+interface Props {
+  docs: Doc[];
+  activeId: string;
+}
+const { docs, activeId } = Astro.props;
+
+const initialTab = tabHtml({ id: activeId, active: true, preview: false });
+const kind = kindOf(activeId);
+const chevron = codicon('chevron-right');
+const resume = portfolioFiles.find(f => f.id === 'resume')!;
+---
+
+<section class="editor-group" aria-label="Editor">
+  <div class="tabs-container">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Open editors"><Fragment set:html={initialTab} /></div>
+    <div class="editor-actions" id="editor-actions">
+      {EDITOR_ACTIONS.map(a => (
+        <button
+          class:list={['action', { 'wide-only': a.wide }]}
+          data-editor-action={a.id}
+          title={a.title}
+          aria-label={a.title}
+          hidden={!actionVisible(a.id, kind, 'preview')}
+        >
+          <Fragment set:html={codicon(a.icon)} />
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="editor-panes" id="editor-panes">
+    {docs.map(doc => (
+      <div
+        class:list={['editor-pane', { 'is-active': doc.file.id === activeId }]}
+        data-pane-id={doc.file.id}
+        data-kind="markdown"
+        data-mode="preview"
+      >
+        <nav class="breadcrumbs" aria-label="Breadcrumbs">
+          <span class="crumb" data-crumb="root">0xdps</span>
+          <span class="crumb-sep" set:html={chevron} />
+          <span class="crumb" data-crumb="file"><Fragment set:html={fileIcon(doc.file.name)} />{doc.file.name}</span>
+          <span class="crumb-symbols"></span>
+        </nav>
+        <div class="editor-views">
+          <div class="editor-view source-view" aria-label={`${doc.file.name} source`}>
+            <div class="source-scroll" tabindex="0">
+              <Code code={doc.body} lang="md" theme="dark-plus" />
+            </div>
+            <div class="minimap" aria-hidden="true"><canvas></canvas><div class="minimap-slider"></div></div>
+          </div>
+          <div class="editor-view preview-view" aria-label={`${doc.file.name} preview`}>
+            <article class="markdown-body">
+              <doc.Content />
+            </article>
+          </div>
+        </div>
+      </div>
+    ))}
+
+    <div class:list={['editor-pane', { 'is-active': activeId === 'resume' }]} data-pane-id="resume" data-kind="pdf">
+      <nav class="breadcrumbs" aria-label="Breadcrumbs">
+        <span class="crumb" data-crumb="root">0xdps</span>
+        <span class="crumb-sep" set:html={chevron} />
+        <span class="crumb" data-crumb="file"><Fragment set:html={fileIcon(resume.name)} />{resume.name}</span>
+      </nav>
+      <div class="pdf-view">
+        {/* Loaded on demand: only fetched when this editor is opened. */}
+        <iframe title="Resume PDF" src={activeId === 'resume' ? RESUME_PDF : undefined} data-src={RESUME_PDF}></iframe>
+      </div>
+    </div>
+
+    <div class:list={['editor-pane', { 'is-active': activeId === 'welcome' }]} data-pane-id="welcome" data-kind="welcome">
+      <WelcomePage />
+    </div>
+
+    {activeId === 'not-found' && (
+      <div class="editor-pane is-active" data-pane-id="not-found" data-kind="notfound">
+        <nav class="breadcrumbs" aria-label="Breadcrumbs">
+          <span class="crumb" data-crumb="root">0xdps</span>
+          <span class="crumb-sep" set:html={chevron} />
+          <span class="crumb" data-crumb="file"><Fragment set:html={fileIcon('not-found')} />not-found</span>
+        </nav>
+        <div class="editor-views">
+          <div class="editor-view preview-view" style="display:flex">
+            <article class="markdown-body">
+              <h1>File not found</h1>
+              <p>Unable to resolve <code id="nf-path">this path</code> — nothing in this workspace matches it.</p>
+              <p>Try one of these instead:</p>
+              <ul>
+                {portfolioFiles.map(f => (
+                  <li><a href={fileHref(f.id)} data-file-id={f.id}>{f.name}</a> — {f.description}</li>
+                ))}
+              </ul>
+              <p>Or press <kbd>⌘</kbd><kbd>P</kbd> to go to a file.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <div class="watermark" id="watermark" hidden>
+      <svg class="watermark-mark" aria-hidden="true"><use href="#fi-welcome" /></svg>
+      <dl>
+        <dt>Show All Commands</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd></dd>
+        <dt>Go to File</dt><dd><kbd>⌘</kbd><kbd>P</kbd></dd>
+        <dt>Toggle Terminal</dt><dd><kbd>⌃</kbd><kbd>`</kbd></dd>
+        <dt>Open Welcome Page</dt><dd><a href="/" data-file-id="welcome" style="color: var(--link)">Welcome</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Show the real requested path on the static 404 page.
+  const el = document.getElementById('nf-path');
+  if (el) el.textContent = location.pathname;
+</script>
