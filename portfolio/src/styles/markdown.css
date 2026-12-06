@@ -6,6 +6,8 @@
   --md-border: rgba(255, 255, 255, 0.18);
   width: 100%;
   max-width: 920px;
+  /* Centred in the editor, so wide windows don't leave the right side empty. */
+  margin: 0 auto;
   padding: 18px 26px 64px;
   font-family: var(--font-ui);
   font-size: 14px;
