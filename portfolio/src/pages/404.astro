@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VSCodeLayout from '../components/vscode/VSCodeLayout.astro';
+import { SITE_NAME } from '../data/portfolioFiles';
+---
+
+<BaseLayout title={`File not found — ${SITE_NAME}`} path="/404" noindex>
+  <VSCodeLayout notFound activeId={null} />
+</BaseLayout>
