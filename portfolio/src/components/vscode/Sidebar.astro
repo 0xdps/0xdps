@@ -1,5 +1,11 @@
 ---
-import { portfolioFiles } from '../../data/portfolioFiles';
+import { portfolioFiles, fileHref } from '../../data/portfolioFiles';
+
+interface Props {
+  activeId?: string | null;
+}
+
+const { activeId = null } = Astro.props;
 
 // Reorder: folder first, then files (except README), then README last
 const folderFiles = portfolioFiles.filter(f => f.folder === '0xdps' && f.id !== 'readme');
@@ -35,7 +41,12 @@ const readmeFile = portfolioFiles.find(f => f.id === 'readme');
 
     <!-- Files listed below folder -->
     {folderFiles.map(file => (
-      <div class="file-item" data-file-id={file.id} role="button" tabindex="0">
+      <a
+        class:list={['file-item', { active: file.id === activeId }]}
+        href={fileHref(file.id)}
+        data-file-id={file.id}
+        aria-current={file.id === activeId ? 'page' : undefined}
+      >
         <span class="file-icon">
           {file.icon === 'pdf' ? (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2">
@@ -54,12 +65,17 @@ const readmeFile = portfolioFiles.find(f => f.id === 'readme');
           )}
         </span>
         <span class="file-name">{file.name}</span>
-      </div>
+      </a>
     ))}
     
     <!-- README at the end -->
     {readmeFile && (
-      <div class="file-item" data-file-id={readmeFile.id} role="button" tabindex="0">
+      <a
+        class:list={['file-item', { active: readmeFile.id === activeId }]}
+        href={fileHref(readmeFile.id)}
+        data-file-id={readmeFile.id}
+        aria-current={readmeFile.id === activeId ? 'page' : undefined}
+      >
         <span class="file-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2">
             <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
@@ -70,7 +86,7 @@ const readmeFile = portfolioFiles.find(f => f.id === 'readme');
           </svg>
         </span>
         <span class="file-name">{readmeFile.name}</span>
-      </div>
+      </a>
     )}
   </div>
 </div>

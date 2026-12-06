@@ -6,110 +6,119 @@ import ProjectsFile from '../files/ProjectsFile.astro';
 import SkillsFile from '../files/SkillsFile.astro';
 import SideProjectsFile from '../files/SideProjectsFile.astro';
 import ServicesFile from '../files/ServicesFile.astro';
+import { portfolioFiles, fileHref, RESUME_PDF } from '../../data/portfolioFiles';
+
+interface Props {
+  /** Pane shown on first paint ('' = none, welcome screen is visible). */
+  activeId?: string;
+  /** Also render the 404 "file not found" pane. */
+  notFound?: boolean;
+}
+
+const { activeId = '', notFound = false } = Astro.props;
+
+const contentFor: Record<string, any> = {
+  readme: ReadmeFile,
+  intro: IntroFile,
+  experience: ExperienceFile,
+  projects: ProjectsFile,
+  skills: SkillsFile,
+  'side-projects': SideProjectsFile,
+  services: ServicesFile,
+};
 ---
 
-<div class="editor" id="editor">
-  <div class="editor-pane" data-pane-id="readme">
-    <div class="editor-breadcrumbs">
-      <span class="breadcrumb-item">0xdps</span>
-      <span class="breadcrumb-sep">›</span>
-      <span class="breadcrumb-item active">README.md</span>
-    </div>
-    <div class="editor-body">
-      <ReadmeFile />
-    </div>
-  </div>
+<div class="editor" id="editor" style={activeId ? undefined : 'display:none'}>
+  {portfolioFiles.map(file => {
+    const Content = contentFor[file.id];
+    const isActive = file.id === activeId;
+    const isPdf = file.id === 'resume';
+    return (
+      <div class:list={['editor-pane', { active: isActive }]} data-pane-id={file.id}>
+        <div class="editor-breadcrumbs">
+          <span class="breadcrumb-item">0xdps</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">{file.name}</span>
+          <div class="breadcrumb-actions">
+            {isPdf && (
+              <a class="crumb-action" href={RESUME_PDF} download title="Download PDF">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span class="crumb-action-label">Download</span>
+              </a>
+            )}
+            <button type="button" class="crumb-action copy-link-btn" data-copy-href={fileHref(file.id)} title={`Copy link to ${file.name}`}>
+              <svg class="icon-link" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+              </svg>
+              <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span class="crumb-action-label">Copy link</span>
+            </button>
+          </div>
+        </div>
+        {isPdf ? (
+          <div class="editor-body pdf-body">
+            <div class="pdf-viewer">
+              {/* Loaded on demand: only fetched when this pane is opened. */}
+              <iframe
+                class="pdf-iframe"
+                title="Resume PDF"
+                src={isActive ? RESUME_PDF : undefined}
+                data-src={RESUME_PDF}
+              ></iframe>
+            </div>
+          </div>
+        ) : (
+          <div class="editor-body">
+            <Content />
+          </div>
+        )}
+      </div>
+    );
+  })}
 
-  <div class="editor-pane" data-pane-id="resume">
-    <!-- <div class="editor-breadcrumbs">
-      <span class="breadcrumb-item">0xdps</span>
-      <span class="breadcrumb-sep">›</span>
-      <span class="breadcrumb-item active">Devendra-Pratap-Singh-Resume.pdf</span>
-    </div> -->
-    <div class="editor-body pdf-body">
-      <div class="pdf-viewer">
-        <!-- <div class="pdf-toolbar">
-          <span class="pdf-filename">Devendra-Pratap-Singh-Resume.pdf</span>
-          <a href="/Devendra-Pratap-Singh-Resume.pdf" target="_blank" class="pdf-open-btn" download>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            Download
-          </a>
-        </div> -->
-        <iframe src="/Devendra-Pratap-Singh-Resume.pdf" class="pdf-iframe" title="Resume PDF"></iframe>
+  {notFound && (
+    <div class:list={['editor-pane', { active: activeId === 'not-found' }]} data-pane-id="not-found">
+      <div class="editor-breadcrumbs">
+        <span class="breadcrumb-item">0xdps</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-item active">not-found</span>
+      </div>
+      <div class="editor-body">
+        <div class="file-content not-found-file">
+          <div class="s-label">Error 404</div>
+          <h2 class="s-title">File not <span style="color:var(--amber)">found</span></h2>
+          <p class="s-sub">
+            Nothing in this workspace matches <code class="nf-path" id="nf-path">this path</code>.
+            Try one of these instead:
+          </p>
+          <ul class="nf-list" role="list">
+            {portfolioFiles.map(file => (
+              <li>
+                <a class="nf-link" href={fileHref(file.id)} data-file-id={file.id}>
+                  <span class="nf-name">{file.name}</span>
+                  <span class="nf-desc">{file.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="editor-pane" data-pane-id="intro">
-    <div class="editor-breadcrumbs">
-      <span class="breadcrumb-item">0xdps</span>
-      <span class="breadcrumb-sep">›</span>
-      <span class="breadcrumb-item active">intro.md</span>
-    </div>
-    <div class="editor-body">
-      <IntroFile />
-    </div>
-  </div>
-
-  <div class="editor-pane" data-pane-id="experience">
-    <div class="editor-breadcrumbs">
-      <span class="breadcrumb-item">0xdps</span>
-      <span class="breadcrumb-sep">›</span>
-      <span class="breadcrumb-item active">experience.md</span>
-    </div>
-    <div class="editor-body">
-      <ExperienceFile />
-    </div>
-  </div>
-
-  <div class="editor-pane" data-pane-id="projects">
-    <div class="editor-breadcrumbs">
-      <span class="breadcrumb-item">0xdps</span>
-      <span class="breadcrumb-sep">›</span>
-      <span class="breadcrumb-item active">projects.md</span>
-    </div>
-    <div class="editor-body">
-      <ProjectsFile />
-    </div>
-  </div>
-
-  <div class="editor-pane" data-pane-id="skills">
-    <div class="editor-breadcrumbs">
-      <span class="breadcrumb-item">0xdps</span>
-      <span class="breadcrumb-sep">›</span>
-      <span class="breadcrumb-item active">skills.md</span>
-    </div>
-    <div class="editor-body">
-      <SkillsFile />
-    </div>
-  </div>
-
-  <div class="editor-pane" data-pane-id="side-projects">
-    <div class="editor-breadcrumbs">
-      <span class="breadcrumb-item">0xdps</span>
-      <span class="breadcrumb-sep">›</span>
-      <span class="breadcrumb-item active">side-projects.md</span>
-    </div>
-    <div class="editor-body">
-      <SideProjectsFile />
-    </div>
-  </div>
-
-  <div class="editor-pane" data-pane-id="services">
-    <div class="editor-breadcrumbs">
-      <span class="breadcrumb-item">0xdps</span>
-      <span class="breadcrumb-sep">›</span>
-      <span class="breadcrumb-item active">services.md</span>
-    </div>
-    <div class="editor-body">
-      <ServicesFile />
-    </div>
-  </div>
+  )}
 </div>
+
+<script>
+  // Show the real requested path on the static 404 page.
+  const el = document.getElementById('nf-path');
+  if (el) el.textContent = location.pathname;
+</script>
 
 <style>
   .editor {
@@ -120,7 +129,7 @@ import ServicesFile from '../files/ServicesFile.astro';
   }
 
   .editor-pane {
-    display: flex;
+    display: none;
     flex-direction: column;
     width: 100%;
     height: 100%;
@@ -135,29 +144,6 @@ import ServicesFile from '../files/ServicesFile.astro';
   @keyframes pane-fade-in {
     from { opacity: 0; }
     to   { opacity: 1; }
-  }
-
-  .editor-gutter {
-    width: 48px;
-    flex-shrink: 0;
-    background: var(--vscode-gutter-bg);
-    border-right: 1px solid var(--vscode-border);
-    padding: 8px 8px 8px 0;
-    text-align: right;
-    user-select: none;
-  }
-
-  .gutter-line {
-    font-family: var(--vscode-font-mono);
-    font-size: 12px;
-    line-height: 1.8;
-    color: var(--vscode-gutter-fg);
-  }
-
-  .editor-content {
-    flex: 1;
-    padding: 0;
-    overflow: auto;
   }
 
   .editor-breadcrumbs {
@@ -192,6 +178,93 @@ import ServicesFile from '../files/ServicesFile.astro';
     opacity: 0.5;
   }
 
+  /* Breadcrumb actions: copy link / download */
+  .breadcrumb-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .crumb-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    margin: -4px 0; /* don't grow the breadcrumb bar */
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: var(--vscode-sidebar-fg);
+    font: inherit;
+    font-size: 11px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.12s, background 0.12s;
+  }
+
+  .crumb-action:hover,
+  .crumb-action:focus-visible {
+    color: var(--vscode-fg);
+    background: var(--vscode-hover-bg);
+  }
+
+  .copy-link-btn .icon-check { display: none; }
+  .copy-link-btn.copied { color: #3fb950; }
+  .copy-link-btn.copied .icon-link { display: none; }
+  .copy-link-btn.copied .icon-check { display: inline; }
+
+  @media (max-width: 560px) {
+    .crumb-action-label { display: none; }
+    .crumb-action { padding: 4px 6px; margin: -6px 0; }
+  }
+
+  /* 404 pane */
+  .nf-path {
+    font-family: var(--vscode-font-mono);
+    font-size: 0.9em;
+    color: var(--amber);
+    background: var(--amber-dim);
+    padding: 1px 6px;
+    border-radius: 4px;
+    word-break: break-all;
+  }
+
+  .nf-list {
+    margin-top: -36px; /* .s-sub already leaves 64px below it */
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 520px;
+  }
+
+  .nf-link {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.12s;
+  }
+
+  .nf-link:hover,
+  .nf-link:focus-visible {
+    background: var(--vscode-hover-bg);
+  }
+
+  .nf-name {
+    font-family: var(--ff-mono);
+    font-size: 12.5px;
+    color: var(--vscode-accent);
+    min-width: 140px;
+  }
+
+  .nf-desc {
+    font-size: 12px;
+    color: var(--vscode-sidebar-fg);
+  }
+
   .editor-body {
     padding: 20px 32px 60px;
     margin: 0 auto;
@@ -199,152 +272,13 @@ import ServicesFile from '../files/ServicesFile.astro';
     flex: 1;
   }
 
-  /* Markdown styling within editor */
-  .markdown-body :global(h1) {
-    font-family: var(--ff-display);
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: var(--vscode-fg);
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--vscode-border);
-    letter-spacing: -0.02em;
-  }
-
-  .markdown-body :global(h2) {
-    font-family: var(--ff-display);
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--vscode-fg);
-    margin-top: 32px;
-    margin-bottom: 12px;
-    letter-spacing: -0.01em;
-  }
-
-  .markdown-body :global(h3) {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--vscode-fg);
-    margin-top: 24px;
-    margin-bottom: 8px;
-  }
-
-  .markdown-body :global(p) {
-    color: var(--vscode-text-muted);
-    line-height: 1.75;
-    margin-bottom: 14px;
-    font-size: 13.5px;
-  }
-
-  .markdown-body :global(strong) {
-    color: var(--vscode-fg);
-    font-weight: 600;
-  }
-
-  .markdown-body :global(em) {
-    color: var(--vscode-accent);
-  }
-
-  .markdown-body :global(a) {
-    color: var(--vscode-link);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-
-  .markdown-body :global(a:hover) {
-    text-decoration: underline;
-  }
-
-  .markdown-body :global(hr) {
-    border: none;
-    border-top: 1px solid var(--vscode-border);
-    margin: 24px 0;
-  }
-
-  .markdown-body :global(blockquote) {
-    border-left: 3px solid var(--vscode-accent);
-    padding-left: 16px;
-    margin: 16px 0;
-    color: var(--vscode-text-muted);
-    font-style: italic;
-  }
-
-  .markdown-body :global(ul), .markdown-body :global(ol) {
-    padding-left: 20px;
-    margin-bottom: 14px;
-  }
-
-  .markdown-body :global(li) {
-    color: var(--vscode-text-muted);
-    line-height: 1.75;
-    margin-bottom: 6px;
-    font-size: 13px;
-  }
-
-  .markdown-body :global(li::marker) {
-    color: var(--vscode-accent);
-  }
-
-  .markdown-body :global(code) {
-    font-family: var(--vscode-font-mono);
-    font-size: 12px;
-    background: var(--vscode-code-bg);
-    padding: 2px 6px;
-    border-radius: 4px;
-    color: var(--vscode-accent);
-  }
-
-  .markdown-body :global(pre) {
-    background: var(--vscode-code-bg);
-    border: 1px solid var(--vscode-border);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin: 16px 0;
-    overflow-x: auto;
-  }
-
-  .markdown-body :global(pre code) {
-    background: none;
-    padding: 0;
-    color: var(--vscode-fg);
-    font-size: 12.5px;
-    line-height: 1.7;
-  }
-
-  .markdown-body :global(table) {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 16px 0;
-    font-size: 12.5px;
-  }
-
-  .markdown-body :global(th) {
-    text-align: left;
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--vscode-border);
-    color: var(--vscode-fg);
-    font-weight: 600;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .markdown-body :global(td) {
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--vscode-border);
-    color: var(--vscode-text-muted);
-  }
-
-  .markdown-body :global(tr:hover td) {
-    background: var(--vscode-hover-bg);
-  }
-
   /* PDF Viewer */
   .pdf-body {
     padding: 0;
     display: flex;
     flex-direction: column;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     overflow: hidden;
   }
 
@@ -353,43 +287,6 @@ import ServicesFile from '../files/ServicesFile.astro';
     flex-direction: column;
     height: 100%;
     width: 100%;
-  }
-
-  .pdf-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 16px;
-    background: var(--vscode-breadcrumb-bg);
-    border-bottom: 1px solid var(--vscode-border);
-    flex-shrink: 0;
-  }
-
-  .pdf-filename {
-    font-size: 12px;
-    color: var(--vscode-fg);
-    font-weight: 500;
-  }
-
-  .pdf-open-btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    background: var(--vscode-accent);
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
-
-  .pdf-open-btn:hover {
-    opacity: 0.9;
-    text-decoration: none;
   }
 
   .pdf-iframe {

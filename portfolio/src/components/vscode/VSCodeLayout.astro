@@ -7,10 +7,21 @@ import StatusBar from './StatusBar.astro';
 import WelcomeScreen from './WelcomeScreen.astro';
 import { portfolioFiles } from '../../data/portfolioFiles';
 
+interface Props {
+  /** File to show open on first paint (its own URL). Omit for the welcome screen. */
+  activeId?: string | null;
+  /** Render the "file not found" pane (404 page). */
+  notFound?: boolean;
+}
+
+const { activeId = null, notFound = false } = Astro.props;
 const files = portfolioFiles;
+const activeFile = files.find(f => f.id === activeId) ?? null;
+const initialId = activeFile?.id ?? (notFound ? 'not-found' : '');
+const titlebarName = activeFile?.name ?? (notFound ? 'not-found' : 'Welcome');
 ---
 
-<div id="vscode-app" class="vscode-app">
+<div id="vscode-app" class="vscode-app" data-initial-file={initialId}>
   <!-- Title Bar -->
   <div class="vscode-titlebar">
     <div class="titlebar-left">
@@ -24,7 +35,7 @@ const files = portfolioFiles;
       <span class="titlebar-text">0xdps — portfolio</span>
     </div>
     <div class="titlebar-center">
-      <span class="titlebar-filename" id="titlebar-filename">Welcome</span>
+      <span class="titlebar-filename" id="titlebar-filename">{titlebarName}</span>
     </div>
     <div class="titlebar-right">
       <span class="titlebar-dot" style="background:#ffbd2e;"></span>
@@ -35,14 +46,14 @@ const files = portfolioFiles;
   <!-- Main Layout -->
   <div class="vscode-body">
     <ActivityBar />
-    <Sidebar files={files} />
-    
+    <Sidebar activeId={activeFile?.id} />
+
     <div class="vscode-workspace">
-      <TabBar />
-      
+      <TabBar activeId={initialId} />
+
       <div class="vscode-editor-area">
-        <WelcomeScreen />
-        <Editor files={files} />
+        <WelcomeScreen hidden={!!initialId} />
+        <Editor activeId={initialId} notFound={notFound} />
       </div>
     </div>
   </div>
@@ -73,91 +84,7 @@ const files = portfolioFiles;
 </script>
 
 <style>
-  .vscode-app {
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: var(--vscode-bg);
-    color: var(--vscode-fg);
-    font-family: var(--vscode-font);
-    font-size: 13px;
-    line-height: 1.5;
-    overflow: hidden;
-  }
-
-  .vscode-titlebar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 30px;
-    background: var(--vscode-titlebar-bg);
-    border-bottom: 1px solid var(--vscode-border);
-    padding: 0 12px;
-    flex-shrink: 0;
-    -webkit-app-region: drag;
-    user-select: none;
-  }
-
-  .titlebar-left,
-  .titlebar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 120px;
-  }
-
-  .titlebar-right {
-    justify-content: flex-end;
-  }
-
-  .titlebar-center {
-    flex: 1;
-    text-align: center;
-  }
-
-  .titlebar-icon {
-    color: var(--vscode-fg);
-    opacity: 0.7;
-  }
-
-  .titlebar-text {
-    font-size: 12px;
-    color: var(--vscode-fg);
-    opacity: 0.9;
-  }
-
-  .titlebar-filename {
-    font-size: 12px;
-    color: var(--vscode-fg);
-    opacity: 0.6;
-  }
-
-  .titlebar-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    opacity: 0.8;
-  }
-
-  .vscode-body {
-    display: flex;
-    flex: 1;
-    overflow: hidden;
-  }
-
-  .vscode-workspace {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    overflow: hidden;
-  }
-
-  .vscode-editor-area {
-    flex: 1;
-    overflow: hidden;
-    position: relative;
-  }
+  /* Window frame (.vscode-app, title bar, body…) is styled in styles/vscode.css. */
 
   /* Quick Open Overlay */
   .quick-open-overlay {
@@ -240,6 +167,15 @@ const files = portfolioFiles;
     cursor: pointer;
     text-align: left;
     transition: background 0.1s;
+    /* Was a <button>; keep the same metrics now that it's a link. */
+    font-family: var(--ff-body);
+    line-height: normal;
+    text-decoration: none;
+  }
+
+  :global(.qo-icon) {
+    display: flex;
+    flex-shrink: 0;
   }
 
   :global(.qo-item:hover),

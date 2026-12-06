@@ -1,2 +1,11 @@
-/resume /Devendra-Pratap-Singh-Resume.pdf 302
+# Direct download of the resume PDF. (/resume itself is a page: the in-editor viewer.)
 /resume.pdf /Devendra-Pratap-Singh-Resume.pdf 302
+
+# The explorer shows sections as files: let people type the file name too.
+/README.md        /readme        301
+/intro.md         /intro         301
+/experience.md    /experience    301
+/projects.md      /projects      301
+/skills.md        /skills        301
+/side-projects.md /side-projects 301
+/services.md      /services      301
