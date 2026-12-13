@@ -1,0 +1,26 @@
+.gitignore
+  h_95aea6b4aa8772 37-41
+portfolio/src/layouts/BaseLayout.astro
+  s_7411ee5337648f::t_e64b161734ab4d 138,140-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "647b94f03d941c57b625bbaca508c0a1bd5ee764",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_7411ee5337648f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26fe3-dd75-7cd1-89c6-1b7cc59d008c",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
