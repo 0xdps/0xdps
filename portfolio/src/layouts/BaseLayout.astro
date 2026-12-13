@@ -134,15 +134,13 @@ const personSchema = {
     <!-- Schema.org / JSON-LD -->
     <Fragment set:html={`<script type="application/ld+json">${JSON.stringify(personSchema)}</script>`} />
 
-    <!-- Umami Analytics -->
     <script
+      is:inline
       defer
-      src="https://assets.0xlabs.space/anately.js"
-      data-website-id="b1b80cdf-1466-4469-ad6c-486952ce3412"
-      data-host-url="https://analytics.0xlabs.space"
+      src="https://analytics.0xlabs.space/s.js"
+      data-project="dps-site"
+      data-persistence="cookieless"
     ></script>
-
-
   </head>
   <body>
     <slot />

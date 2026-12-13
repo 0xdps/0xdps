@@ -34,3 +34,8 @@ yarn-error.log*
 .env.*.local
 .vercel
 .wrangler*
+
+# AI Agents
+.claude/
+.codex
+CLAUDE.md
